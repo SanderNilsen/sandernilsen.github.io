@@ -13,7 +13,7 @@ export function useReveal(containerRef, dependency = null) {
         const top = Math.round(element.offsetTop);
         const count = rowCounts.get(top) || 0;
         rowCounts.set(top, count + 1);
-        element.style.setProperty('--reveal-delay', `${count * 90}ms`);
+        element.classList.add(`reveal-delay-${Math.min(count, 4)}`);
       }
     });
 
@@ -63,7 +63,10 @@ export function useReveal(containerRef, dependency = null) {
 
     return () => {
       observer.disconnect();
-      elements.forEach((element) => element.classList.remove('reveal-ready'));
+      elements.forEach((element) => {
+        element.classList.remove('reveal-ready');
+        element.classList.remove('reveal-delay-0', 'reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-4');
+      });
       container.removeEventListener('animationend', handleAnimationEnd);
       container.removeEventListener('focusin', handleFocus);
       motionPreference?.removeEventListener?.('change', handleMotionChange);

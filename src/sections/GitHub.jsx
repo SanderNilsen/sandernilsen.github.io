@@ -14,7 +14,7 @@ export default function GitHub({ theme }) {
     <section id="github" className="container" aria-labelledby="github-title" ref={sectionRef}>
       <p className="eyebrow section-eyebrow reveal">02 / Code & contributions</p>
       <h2 id="github-title" className="reveal">GitHub</h2>
-      <p className="section-lead reveal" style={{ '--reveal-delay': '80ms' }}>
+      <p className="section-lead reveal reveal-delay-80">
         A snapshot of what I am building, how often I contribute, and where you can
         dive deeper into my code.
       </p>
@@ -34,7 +34,7 @@ export default function GitHub({ theme }) {
           />
         </article>
 
-        <article className="card github-card reveal" style={{ '--reveal-delay': '70ms' }}>
+        <article className="card github-card reveal reveal-delay-70">
           <h3>Languages &amp; Featured Repos</h3>
           <p className="github-card__meta">Quick view of the tech I use most and current focus projects.</p>
           <GitHubStat
@@ -87,7 +87,7 @@ export default function GitHub({ theme }) {
         </article>
       </div>
 
-      <div className="github-actions reveal" style={{ '--reveal-delay': '240ms' }}>
+      <div className="github-actions reveal reveal-delay-240">
         <ExternalButton href="https://github.com/SanderNilsen" icon="fa-brands fa-github">
           Visit my GitHub
         </ExternalButton>

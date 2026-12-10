@@ -23,33 +23,12 @@
     <title>Sander Nilsen | Portfolio</title>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-412QP487TJ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-412QP487TJ');
-    </script>
+    <script src="/analytics.js"></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <script>
-      (function () {
-        var storageKey = 'portfolio-theme';
-        var root = document.documentElement;
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme = prefersLight ? 'light' : 'dark';
-
-        try {
-          var stored = localStorage.getItem(storageKey);
-          if (stored === 'light' || stored === 'dark') theme = stored;
-        } catch (_) {}
-
-        root.setAttribute('data-theme', theme);
-      })();
-    </script>
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="root"></div>

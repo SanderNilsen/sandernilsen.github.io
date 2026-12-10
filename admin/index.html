@@ -6,16 +6,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
     <title>Portfolio Admin | Sander Nilsen</title>
-    <script>
-      (function () {
-        var stored = null;
-        try {
-          stored = localStorage.getItem('portfolio-theme');
-        } catch (_) {}
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
-      })();
-    </script>
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="admin-root"></div>

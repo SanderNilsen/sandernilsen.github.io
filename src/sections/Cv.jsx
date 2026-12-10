@@ -57,7 +57,7 @@ const experience = [
 
 function TimelineItem({ role, employer, dates, bullets, index = 0 }) {
   return (
-    <li className="tl-item reveal" style={{ '--reveal-delay': `${index * 40}ms` }}>
+    <li className={`tl-item reveal reveal-delay-${Math.min(index * 40, 120)}`}>
       <div className="tl-head">
         <div>
           <h4 className="role">{role}</h4>
@@ -104,7 +104,7 @@ export default function Cv() {
               administration, building a broader understanding of IT infrastructure.
             </p>
           </article>
-          <article className="card education-card reveal" data-reveal="right" style={{ '--reveal-delay': '120ms' }}>
+          <article className="card education-card reveal reveal-delay-120" data-reveal="right">
             <div className="education-card__top">
               <i className="fa-solid fa-laptop-code education-card__icon" aria-hidden="true" />
               <span className="education-status education-status--completed">
@@ -122,7 +122,7 @@ export default function Cv() {
       </div>
 
       <div className="cv">
-        <div className="card reveal" style={{ '--reveal-delay': '70ms' }}>
+        <div className="card reveal reveal-delay-70">
           <h3>Work Experience</h3>
           <ol className="timeline">
             {experience.slice(0, 3).map((job, index) => (

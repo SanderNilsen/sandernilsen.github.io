@@ -35,7 +35,7 @@ export default function Hero() {
           <a className="btn btn-ghost" href="#cv">Experience &amp; CV <i className="fa-solid fa-arrow-right" aria-hidden="true" /></a>
         </div>
       </div>
-      <div className="card quickfacts reveal" style={{ '--reveal-delay': '80ms' }}>
+      <div className="card quickfacts reveal reveal-delay-80">
         <div className="quickfacts__header">
           <img src="/images/profile-img.png" alt="Sander Nilsen" className="quickfacts-img" width="88" height="88" />
           <div>

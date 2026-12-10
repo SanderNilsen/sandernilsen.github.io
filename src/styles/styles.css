@@ -77,6 +77,17 @@ body {
   will-change: opacity, translate;
 }
 
+.reveal-delay-0 { --reveal-delay: 0ms; }
+.reveal-delay-40 { --reveal-delay: 40ms; }
+.reveal-delay-80 { --reveal-delay: 80ms; }
+.reveal-delay-1 { --reveal-delay: 90ms; }
+.reveal-delay-2 { --reveal-delay: 180ms; }
+.reveal-delay-3 { --reveal-delay: 270ms; }
+.reveal-delay-4 { --reveal-delay: 360ms; }
+.reveal-delay-70 { --reveal-delay: 70ms; }
+.reveal-delay-120 { --reveal-delay: 120ms; }
+.reveal-delay-240 { --reveal-delay: 240ms; }
+
 .reveal.reveal-ready.is-visible {
   animation-play-state: running;
 }
