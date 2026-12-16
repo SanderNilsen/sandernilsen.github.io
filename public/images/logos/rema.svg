@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 844">
+  <rect width="844" height="844" rx="80" fill="#023ea5"/>
+  <circle cx="422" cy="422" r="335" fill="#fff"/>
+  <defs>
+    <path id="letter" d="M373 461h41l78 117a36.5 36.5 0 0 0 61-41l-58-86a103 103 0 0 0-45-197H337a36.5 36.5 0 0 0-36.5 36.5v267a36.5 36.5 0 0 0 73 0Z"/>
+  </defs>
+  <g fill="#023ea5" stroke-linejoin="round">
+    <use href="#letter" stroke="#d71f2e" stroke-width="82"/>
+    <use href="#letter" stroke="#fff" stroke-width="41"/>
+    <use href="#letter"/>
+  </g>
+  <path fill="#fff" d="M373 327h77a30.5 30.5 0 0 1 0 61h-77Z"/>
+  <path fill="#d71f2e" d="M393.5 347.5H450a10.25 10.25 0 0 1 0 20.5h-56.5Z"/>
+</svg>

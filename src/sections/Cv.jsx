@@ -5,6 +5,7 @@ const experience = [
   {
     role: 'Retail Assistant',
     employer: 'XXL Sport og Villmark',
+    logo: 'xxl.png',
     dates: 'Nov 2021 – Present',
     bullets: [
       'Assist customers and handle checkout transactions.',
@@ -14,6 +15,7 @@ const experience = [
   {
     role: 'Service Worker',
     employer: 'Elite Service Partner AS',
+    logo: 'elite.svg',
     dates: 'Nov 2020 – Aug 2021',
     bullets: [
       'Carried out cleaning and maintenance tasks to keep facilities clean and orderly.',
@@ -23,24 +25,28 @@ const experience = [
   {
     role: 'Production Worker',
     employer: 'Berg Seafood AS',
+    logo: 'berg.svg',
     dates: 'Jan 2021 – May 2021',
     bullets: ['Supported daily operations in seafood production.'],
   },
   {
     role: 'Retail Assistant',
     employer: 'Rema 1000',
+    logo: 'rema.svg',
     dates: 'Sep 2019 – Oct 2020',
     bullets: ['Assisted customers and handled checkout transactions.'],
   },
   {
     role: 'Production Worker',
     employer: 'Lofothval',
+    logo: 'lofothval.svg',
     dates: 'Jun 2019 – Aug 2019',
     bullets: ['Supported daily operations in the production.'],
   },
   {
     role: 'Sales Representative',
     employer: 'Neras Direkte AS',
+    logo: 'neras.png',
     dates: 'Sep 2018 – Oct 2018',
     bullets: [
       'Worked in telephone sales, communicating with prospective customers.',
@@ -50,15 +56,17 @@ const experience = [
   {
     role: 'Retail Assistant',
     employer: 'Coop Extra',
+    logo: 'extra.svg',
     dates: 'Jul 2016 – Sep 2016',
     bullets: ['Provided customer service and handled checkout transactions.'],
   },
 ];
 
-function TimelineItem({ role, employer, dates, bullets, index = 0 }) {
+function TimelineItem({ role, employer, logo, dates, bullets, index = 0 }) {
   return (
     <li className={`tl-item reveal reveal-delay-${Math.min(index * 40, 120)}`}>
       <div className="tl-head">
+        <img className="cv-logo" src={`/images/logos/${logo}`} alt="" />
         <div>
           <h4 className="role">{role}</h4>
           <p className="meta">{employer}</p>
@@ -94,7 +102,7 @@ export default function Cv() {
         <div className="education-grid">
           <article className="card education-card education-card--current reveal" data-reveal="left">
             <div className="education-card__top">
-              <i className="fa-solid fa-network-wired education-card__icon" aria-hidden="true" />
+              <img className="cv-logo" src="/images/logos/noroff.svg" alt="" />
               <span className="education-status">Currently studying</span>
             </div>
             <p className="education-card__school">Noroff</p>
@@ -106,7 +114,7 @@ export default function Cv() {
           </article>
           <article className="card education-card reveal reveal-delay-120" data-reveal="right">
             <div className="education-card__top">
-              <i className="fa-solid fa-laptop-code education-card__icon" aria-hidden="true" />
+              <img className="cv-logo" src="/images/logos/noroff.svg" alt="" />
               <span className="education-status education-status--completed">
                 <i className="fa-solid fa-check" aria-hidden="true" /> Completed
               </span>

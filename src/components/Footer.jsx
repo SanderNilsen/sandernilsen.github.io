@@ -28,7 +28,13 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="footer-meta">© {new Date().getFullYear()} Sander Nilsen</div>
+        <div className="footer-meta">
+          © {new Date().getFullYear()} Sander Nilsen
+          <p className="footer-disclaimer">
+            All trademarks and logos belong to their respective owners and are used solely
+            to identify my work experience and education.
+          </p>
+        </div>
       </div>
     </footer>
   );

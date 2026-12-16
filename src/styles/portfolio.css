@@ -185,6 +185,7 @@ p.lead { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.7; max-width: 54ch;
 .project-modal__close { min-width: 44px; min-height: 44px; }
 .site-footer { padding: 36px 0; border-color: var(--line); }
 .footer-meta { padding-top: 20px; margin-top: 4px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; }
+.footer-disclaimer { margin: 8px 0 0; max-width: 78ch; line-height: 1.6; }
 
 @media (hover: hover) and (pointer: fine) {
   .project:not(.skeleton):hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand) 50%, var(--bg-elev)); box-shadow: 0 16px 40px rgb(0 0 0 / 15%); }

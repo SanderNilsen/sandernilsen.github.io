@@ -1062,8 +1062,7 @@ p.lead {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 12px;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   margin-left: 20px;
 }
 
@@ -1080,7 +1079,7 @@ p.lead {
 }
 
 .tl-dates {
-  margin: 0;
+  margin: 0 0 0 auto;
   color: var(--muted);
   font-size: .85rem;
   white-space: nowrap;
@@ -1162,15 +1161,39 @@ p.lead {
   margin-bottom: 24px;
 }
 
-.education-card__icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 10%, var(--bg-elev));
-  font-size: 1.15rem;
+.cv-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
+}
+
+.cv-logo[src$="/rema.svg"] {
+  background: transparent;
+  border-radius: 10%;
+}
+
+.cv-logo[src$="/neras.png"] {
+  background: #151515;
+  padding: 5px;
+}
+
+@media (max-width: 640px) {
+  .tl-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .tl-head .cv-logo {
+    grid-row: span 2;
+  }
+
+  .tl-dates {
+    margin-left: 0;
+  }
 }
 
 .education-status {
