@@ -22,6 +22,22 @@ function toFormState(project) {
   };
 }
 
+function websiteUrl(input) {
+  const value = input.value.trim();
+  try {
+    if (/^https?:\/\//i.test(value)) {
+      // PHP validates ASCII URLs, so let the browser encode international domains.
+      const url = new URL(value);
+      return /[^\x00-\x7f]/.test(value) ? url.href : value;
+    }
+  } catch {
+    // Show the same field error for malformed domains and missing schemes.
+  }
+  input.setCustomValidity('Enter a valid website URL starting with http:// or https://.');
+  input.reportValidity();
+  return null;
+}
+
 export default function ProjectEditor({ project, busy, onCancel, onSave }) {
   const [form, setForm] = useState(() => toFormState(project));
   const [image, setImage] = useState(null);
@@ -38,13 +54,15 @@ export default function ProjectEditor({ project, busy, onCancel, onSave }) {
 
   const submit = (event) => {
     event.preventDefault();
+    const liveUrl = websiteUrl(event.currentTarget.elements.namedItem('url'));
+    if (!liveUrl) return;
     const payload = new FormData();
     if (form.id) payload.set('id', form.id);
     payload.set('title', form.title.trim());
     payload.set('type', form.type);
     payload.set('tags', JSON.stringify(form.tags.split(',').map((tag) => tag.trim()).filter(Boolean)));
     payload.set('description', form.desc.trim());
-    payload.set('live_url', form.url.trim());
+    payload.set('live_url', liveUrl);
     payload.set('github_url', form.github.trim());
     payload.set('published', form.published ? '1' : '0');
     if (form.sortOrder !== '') payload.set('sort_order', String(form.sortOrder));
@@ -86,7 +104,18 @@ export default function ProjectEditor({ project, busy, onCancel, onSave }) {
         </label>
         <label>
           Live website URL
-          <input name="url" type="url" value={form.url} onChange={update} required />
+          <input
+            name="url"
+            type="text"
+            inputMode="url"
+            autoCapitalize="none"
+            spellCheck={false}
+            placeholder="https://eksempel.no"
+            value={form.url}
+            onChange={update}
+            onInput={(event) => event.currentTarget.setCustomValidity('')}
+            required
+          />
         </label>
         <label>
           GitHub URL <span className="admin-label-hint">Optional</span>
