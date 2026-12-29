@@ -18,6 +18,7 @@ function toFormState(project) {
   return {
     ...emptyProject,
     ...project,
+    github: project.github ?? '',
     tags: (project.tags ?? []).join(', '),
   };
 }
